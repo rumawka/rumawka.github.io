@@ -308,8 +308,9 @@
 
   /* Bottom bar */
   .bottom-bar {
+    --action-size: 54px;
     flex-shrink: 0;
-    padding: 16px 12px calc(var(--safe-bottom) + 28px);
+    padding: 14px 10px max(26px, calc(var(--safe-bottom) + 8px));
   }
 
   .bottom-bar-inner {
@@ -318,41 +319,37 @@
     align-items: center;
   }
 
+  .home-btn, .share-btn {
+    min-height: var(--action-size);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+  }
+
   .home-btn {
     flex: 1;
-    min-height: 56px;
-    border: none;
-    border-radius: 18px;
-    background: linear-gradient(180deg, #2088fc 0%, #1270e8 100%);
+    min-width: 0;
+    background: #0b70db;
     color: #fff;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    box-shadow: 0 6px 18px rgba(18, 112, 232, 0.28);
-    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
   }
 
   .share-btn {
-    width: 56px;
-    height: 56px;
-    border: none;
-    border-radius: 18px;
+    flex: 0 0 var(--action-size);
     background: var(--share-bg);
+    color: var(--blue);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
   }
 
   .share-btn svg {
-    width: 22px;
-    height: 22px;
-    stroke: var(--blue);
-    stroke-width: 2.2;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    display: block;
+    width: 23px;
+    height: 23px;
   }
 
   /* ─── EDITOR SCREEN ─── */
@@ -458,6 +455,13 @@
     min-height: calc(var(--safe-top) + 61px);
     padding-top: calc(var(--safe-top) + 8px);
     padding-bottom: 18px;
+    background-color: var(--bg);
+  }
+  .receipt-shell .logo {
+    align-self: flex-start;
+    flex: none;
+    width: 92px;
+    height: 30px;
   }
   .receipt-shell .back-btn { left: 11px; bottom: 17px; width: 34px; height: 34px; box-shadow: none; }
   .receipt-shell .back-btn svg { width: 20px; height: 20px; }
@@ -496,12 +500,6 @@
   .details-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
   .banner-wrap, .banner { border-radius: 15px; }
   .banner { aspect-ratio: 1029/288; object-fit: cover; }
-  .bottom-bar { padding: 14px 12px max(22px, calc(var(--safe-bottom) + 4px)); }
-  .bottom-bar-inner { gap: 10px; }
-  .home-btn, .share-btn { height: 48px; min-height: 48px; border-radius: 14px; }
-  .home-btn { font-size: 14px; background: #0780fb; box-shadow: 0 2px 4px rgba(0,109,240,.16); }
-  .share-btn { width: 48px; background: #e1ebf9; }
-  .share-btn svg { width: 20px; height: 20px; }
   /* A legible, unobtrusive label keeps the editable receipt visibly a sample. */
   .demo-label {
     display: table;
@@ -816,7 +814,7 @@
           <path d="M15 18l-6-6 6-6"></path>
         </svg>
       </button>
-      <svg class="logo" viewBox="0 0 250 80" aria-label="BAKAI">
+      <svg class="logo" viewBox="0 0 250 80" shape-rendering="geometricPrecision" role="img" aria-label="BAKAI">
         <path d="m9.41 8.67h17.35c8.94 0 13.53 8.24 13.53 13.8 0 8.29-6.58 14.88-14.08 14.88h-16.45c4.75-4.42 5.5-9.26 5.5-13.59 0-6.24-3.02-11.98-5.85-15.09z" fill="#004EA2"/>
         <path d="m9.41 42.25h17.35c8.94 0 13.53 8.24 13.53 13.8 0 8.3-6.58 14.88-14.08 14.88h-16.45c4.75-4.41 5.85-9.25 5.85-12.88 0-6.24-3.37-12.69-6.2-15.8z" fill="#004EA2"/>
         <path d="m41.09 8.67h17.34c8.95 0 13.28 8.24 13.28 13.8 0 8.29-6.58 14.88-14.08 14.88h-16.45c4.75-4.42 5.84-10.03 5.84-14.36 0-6.24-2.3-11.21-5.93-14.32z" fill="#C42945"/>
@@ -880,10 +878,10 @@
       <div class="bottom-bar-inner">
         <button class="home-btn" id="home-btn" type="button" onclick="backToEditor()">Back home</button>
         <button class="share-btn" type="button" aria-label="Поделиться демонстрацией" onclick="shareDemo()">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 16V3"></path>
-            <path d="M8 7l4-4 4 4"></path>
-            <path d="M4 13v6a1.8 1.8 0 0 0 1.8 1.8h12.4A1.8 1.8 0 0 0 20 19v-6"></path>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="10" width="18" height="11" rx="4" fill="currentColor"/>
+            <path d="M12 9.5V16" stroke="var(--share-bg)" stroke-width="1.75" stroke-linecap="round"/>
+            <path d="M12 9.5V3m-3.5 3.5L12 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
       </div>
