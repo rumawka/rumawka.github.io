@@ -18,6 +18,8 @@
     --share-bg: #e4ecf8;
     --green: #28cc60;
     --green-ring: rgba(40,204,96,0.22);
+    --sheet-dim-color: 12 23 35;
+    --sheet-dim-amount: 15%;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
@@ -59,6 +61,29 @@
   }
 
   /* ─── TOP BAR ─── */
+  .standalone-status-surface { display: none; }
+
+  @media (display-mode: standalone) {
+    @supports (-webkit-touch-callout: none) and (-webkit-background-clip: text) {
+      /* WebKit samples this fixed color. Empty text clipping keeps it off the page. */
+      .standalone-status-surface {
+        display: block;
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 1002;
+        height: max(12px, var(--safe-top));
+        pointer-events: none;
+        background-color: var(--bg);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      body.sheet-open .standalone-status-surface {
+        background-color: color-mix(in srgb, rgb(var(--sheet-dim-color)) var(--sheet-dim-amount), var(--bg));
+      }
+    }
+  }
+
   .top-bar {
     position: relative;
     display: flex;
@@ -541,7 +566,7 @@
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(12, 23, 35, .15);
+    background: rgb(var(--sheet-dim-color) / var(--sheet-dim-amount));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -728,6 +753,7 @@
 </style>
 </head>
 <body>
+<div class="standalone-status-surface" aria-hidden="true"></div>
 
 <!-- ═══ EDITOR SCREEN ═══ -->
 <div id="editor-screen" class="screen">
